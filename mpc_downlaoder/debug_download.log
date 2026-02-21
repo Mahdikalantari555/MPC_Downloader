@@ -1,0 +1,75 @@
+2026-01-02 17:11:27,594 - __main__ - INFO - Starting MPCDownloader debug tests...
+2026-01-02 17:11:27,594 - __main__ - INFO - 
+============================================================
+2026-01-02 17:11:27,594 - __main__ - INFO - Running test: URL Validation
+2026-01-02 17:11:27,594 - __main__ - INFO - ============================================================
+2026-01-02 17:11:27,595 - __main__ - ERROR - Test 'URL Validation' failed with exception: No module named 'mpcdl'
+2026-01-02 17:11:27,599 - __main__ - ERROR - Traceback: Traceback (most recent call last):
+  File "e:\RSGIS\MPCDownloader-plugin\debug_download.py", line 235, in main
+    result = test_func()
+             ^^^^^^^^^^^
+  File "e:\RSGIS\MPCDownloader-plugin\debug_download.py", line 35, in test_url_validation
+    from mpcdl.download import validate_and_download_url
+ModuleNotFoundError: No module named 'mpcdl'
+
+2026-01-02 17:11:27,599 - __main__ - INFO - 
+============================================================
+2026-01-02 17:11:27,600 - __main__ - INFO - Running test: Asset Filtering
+2026-01-02 17:11:27,600 - __main__ - INFO - ============================================================
+2026-01-02 17:11:27,601 - __main__ - ERROR - Test 'Asset Filtering' failed with exception: No module named 'mpcdl'
+2026-01-02 17:11:27,601 - __main__ - ERROR - Traceback: Traceback (most recent call last):
+  File "e:\RSGIS\MPCDownloader-plugin\debug_download.py", line 235, in main
+    result = test_func()
+             ^^^^^^^^^^^
+  File "e:\RSGIS\MPCDownloader-plugin\debug_download.py", line 55, in test_asset_filtering
+    from mpcdl.download import download_stac_assets_clipped
+ModuleNotFoundError: No module named 'mpcdl'
+
+2026-01-02 17:11:27,602 - __main__ - INFO - 
+============================================================
+2026-01-02 17:11:27,602 - __main__ - INFO - Running test: stackstac Stack
+2026-01-02 17:11:27,602 - __main__ - INFO - ============================================================
+2026-01-02 17:11:27,950 - rasterio.session - DEBUG - Could not import boto3, continuing with reduced functionality.
+2026-01-02 17:11:27,951 - rasterio.env - DEBUG - GDAL data found in package: path='C:\\Users\\ASUS\\AppData\\Roaming\\Python\\Python311\\site-packages\\rasterio\\gdal_data'.
+2026-01-02 17:11:29,830 - __main__ - INFO - Testing stackstac stack operation...
+2026-01-02 17:11:29,831 - __main__ - INFO - Created test data with shape: (1, 100, 100)
+2026-01-02 17:11:29,834 - __main__ - INFO - Created DataArray with shape: (1, 100, 100)
+2026-01-02 17:11:29,834 - __main__ - INFO - DataArray dims: ('band', 'y', 'x')
+2026-01-02 17:11:29,834 - __main__ - INFO - DataArray coords: ['band', 'y', 'x']
+2026-01-02 17:11:29,836 - __main__ - INFO - Test 'stackstac Stack' completed
+2026-01-02 17:11:29,836 - __main__ - INFO - 
+============================================================
+2026-01-02 17:11:29,836 - __main__ - INFO - Running test: BBox Intersection
+2026-01-02 17:11:29,837 - __main__ - INFO - ============================================================
+2026-01-02 17:11:29,880 - __main__ - INFO - Testing bbox intersection...
+2026-01-02 17:11:29,880 - __main__ - INFO - Complete overlap: True
+2026-01-02 17:11:29,880 - __main__ - INFO - Partial overlap: True
+2026-01-02 17:11:29,881 - __main__ - INFO - No overlap: False
+2026-01-02 17:11:29,881 - __main__ - WARNING - No intersection detected for No overlap - this might cause empty data
+2026-01-02 17:11:29,881 - __main__ - INFO - Touching boundaries: True
+2026-01-02 17:11:29,881 - __main__ - INFO - Test 'BBox Intersection' completed
+2026-01-02 17:11:29,881 - __main__ - INFO - 
+============================================================
+2026-01-02 17:11:29,881 - __main__ - INFO - Running test: Filename Sanitization
+2026-01-02 17:11:29,881 - __main__ - INFO - ============================================================
+2026-01-02 17:11:29,882 - __main__ - ERROR - Test 'Filename Sanitization' failed with exception: No module named 'mpcdl'
+2026-01-02 17:11:29,882 - __main__ - ERROR - Traceback: Traceback (most recent call last):
+  File "e:\RSGIS\MPCDownloader-plugin\debug_download.py", line 235, in main
+    result = test_func()
+             ^^^^^^^^^^^
+  File "e:\RSGIS\MPCDownloader-plugin\debug_download.py", line 194, in test_sanitize_filename
+    from mpcdl.download import sanitize_filename
+ModuleNotFoundError: No module named 'mpcdl'
+
+2026-01-02 17:11:29,882 - __main__ - INFO - 
+============================================================
+2026-01-02 17:11:29,882 - __main__ - INFO - DEBUG TEST SUMMARY
+2026-01-02 17:11:29,882 - __main__ - INFO - ============================================================
+2026-01-02 17:11:29,886 - __main__ - INFO - 
+============================================================
+2026-01-02 17:11:29,886 - __main__ - INFO - RECOMMENDATIONS
+2026-01-02 17:11:29,886 - __main__ - INFO - ============================================================
+2026-01-02 17:11:29,886 - __main__ - WARNING - - URL validation might be too restrictive - check validate_and_download_url()
+2026-01-02 17:11:29,886 - __main__ - WARNING - - Asset filtering might be removing all assets - check media_type detection
+2026-01-02 17:11:29,886 - __main__ - INFO - - Check debug_download.log for detailed information
+2026-01-02 17:11:29,886 - __main__ - INFO - - Focus on the failing tests to identify the root cause

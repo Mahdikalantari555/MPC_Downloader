@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MPCDownloaderDialogBase</class>
+ <widget class="QDialog" name="MPCDownloaderDialogBase">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>700</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MPC Downloader</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="searchGroupBox">
+     <property name="title">
+      <string>Search Parameters</string>
+     </property>
+     <layout class="QFormLayout" name="formLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="collectionLabel">
+        <property name="text">
+         <string>Collection:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="collectionComboBox">
+        <item>
+         <property name="text">
+          <string>sentinel-2-l2a</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>landsat-c2-l2</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>sentinel-1-grd</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Custom...</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="bboxLabel">
+        <property name="text">
+         <string>Bounding Box (min_lon, max_lon, min_lat, max_lat):</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <layout class="QHBoxLayout" name="bboxLayout">
+        <item>
+         <widget class="QLineEdit" name="minLonLineEdit">
+          <property name="placeholderText">
+           <string>Min Lon</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="maxLonLineEdit">
+          <property name="placeholderText">
+           <string>Max Lon</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="minLatLineEdit">
+          <property name="placeholderText">
+           <string>Min Lat</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="maxLatLineEdit">
+          <property name="placeholderText">
+           <string>Max Lat</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="datetimeLabel">
+        <property name="text">
+         <string>DateTime Range:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <layout class="QHBoxLayout" name="datetimeLayout">
+        <item>
+         <widget class="QDateEdit" name="startDateTimeEdit"/>
+        </item>
+        <item>
+         <widget class="QLabel" name="toLabel">
+          <property name="text">
+           <string>to</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDateEdit" name="endDateTimeEdit"/>
+        </item>
+       </layout>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="maxCloudCoverLabel">
+        <property name="text">
+         <string>Max Cloud Cover (%):</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QSpinBox" name="maxCloudCoverSpinBox">
+        <property name="minimum">
+         <number>0</number>
+        </property>
+        <property name="maximum">
+         <number>100</number>
+        </property>
+        <property name="value">
+         <number>20</number>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="0">
+       <widget class="QLabel" name="assetKeysLabel">
+        <property name="text">
+         <string>Asset Keys:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="QLineEdit" name="assetKeysLineEdit">
+        <property name="placeholderText">
+         <string>Comma-separated asset keys</string>
+        </property>
+       </widget>
+      </item>
+      <item row="5" column="0">
+       <widget class="QLabel" name="bandsLabel">
+        <property name="text">
+         <string>Select Bands:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="5" column="1">
+       <layout class="QVBoxLayout" name="bandsLayout">
+        <item>
+         <widget class="QPushButton" name="selectBandsButton">
+          <property name="text">
+           <string>Select Bands...</string>
+          </property>
+          <property name="toolTip">
+           <string>Open band selection dialog</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="selectedBandsLabel">
+          <property name="text">
+           <string>No bands selected</string>
+          </property>
+          <property name="textInteractionFlags">
+           <set>Qt::LinksAccessibleByMouse|Qt::TextSelectableByMouse</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="6" column="0">
+       <widget class="QLabel" name="outputDirLabel">
+        <property name="text">
+         <string>Output Directory:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="6" column="1">
+       <layout class="QHBoxLayout" name="outputDirLayout">
+        <item>
+         <widget class="QLineEdit" name="outputDirLineEdit"/>
+        </item>
+        <item>
+         <widget class="QPushButton" name="browseButton">
+          <property name="text">
+           <string>Browse</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="roiGroupBox">
+     <property name="title">
+      <string>Region of Interest (ROI)</string>
+     </property>
+     <layout class="QVBoxLayout" name="roiLayout">
+      <item>
+       <layout class="QHBoxLayout" name="roiSelectionLayout">
+        <item>
+         <widget class="QLabel" name="roiMethodLabel">
+          <property name="text">
+           <string>ROI Method:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="roiMethodComboBox">
+          <item>
+           <property name="text">
+            <string>Bounding Box</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Selected Layer</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Map Extent</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="preprocessingGroupBox">
+     <property name="title">
+      <string>Preprocessing Options</string>
+     </property>
+     <layout class="QVBoxLayout" name="preprocessingLayout">
+      <item>
+       <widget class="QCheckBox" name="clipCheckBox">
+        <property name="text">
+         <string>Clip to bounding box</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="stackBandsCheckBox">
+        <property name="text">
+         <string>Stack bands</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="loadCheckBox">
+        <property name="text">
+         <string>Add downloaded files to map</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="resultsGroupBox">
+     <property name="title">
+      <string>Search Results</string>
+     </property>
+     <layout class="QVBoxLayout" name="resultsLayout">
+      <item>
+       <layout class="QHBoxLayout" name="sortLayout">
+        <item>
+         <widget class="QLabel" name="sortLabel">
+          <property name="text">
+           <string>Sort by:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="sortComboBox">
+          <item>
+           <property name="text">
+            <string>Date (Newest First)</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Date (Oldest First)</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Cloud Cover (Low to High)</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Cloud Cover (High to Low)</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+        <item>
+         <spacer name="sortSpacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QTableWidget" name="resultsTableWidget">
+        <property name="selectionBehavior">
+         <enum>QAbstractItemView::SelectRows</enum>
+        </property>
+        <property name="alternatingRowColors">
+         <bool>true</bool>
+        </property>
+        <property name="gridStyle">
+         <enum>Qt::NoPen</enum>
+        </property>
+        <property name="sortingEnabled">
+         <bool>true</bool>
+        </property>
+        <property name="verticalScrollMode">
+         <enum>QAbstractItemView::ScrollPerPixel</enum>
+        </property>
+        <property name="horizontalScrollMode">
+         <enum>QAbstractItemView::ScrollPerPixel</enum>
+        </property>
+        <property name="selectionMode">
+         <enum>QAbstractItemView::ExtendedSelection</enum>
+        </property>
+        <property name="showGrid">
+         <bool>false</bool>
+        </property>
+        <attribute name="verticalHeader">
+         <property name="minimumSectionSize">
+          <number>25</number>
+         </property>
+         <property name="defaultSectionSize">
+          <number>25</number>
+         </property>
+         <property name="visible">
+          <bool>false</bool>
+         </property>
+        </attribute>
+        <attribute name="horizontalHeader">
+         <property name="minimumSectionSize">
+          <number>100</number>
+         </property>
+         <property name="stretchLastSection">
+          <bool>true</bool>
+         </property>
+         <property name="highlightSections">
+          <bool>false</bool>
+         </property>
+        </attribute>
+        <column>
+         <property name="text">
+          <string>✓</string>
+         </property>
+         <property name="textAlignment">
+          <set>AlignCenter</set>
+         </property>
+         <property name="toolTip">
+          <string>Select for download</string>
+         </property>
+         <property name="width">
+          <number>50</number>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Scene Information</string>
+         </property>
+         <property name="textAlignment">
+          <set>AlignLeft|AlignVCenter</set>
+         </property>
+         <property name="toolTip">
+          <string>Scene ID, Date, and Cloud Cover</string>
+         </property>
+         <property name="width">
+          <number>450</number>
+         </property>
+        </column>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonsLayout">
+     <item>
+      <widget class="QPushButton" name="searchButton">
+       <property name="text">
+        <string>Search</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="showFootprintsButton">
+       <property name="text">
+        <string>Add footprints</string>
+       </property>
+       <property name="toolTip">
+        <string>Display rendered preview images for selected items on the QGIS map canvas</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="downloadButton">
+       <property name="text">
+        <string>Download</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="cancelButton">
+       <property name="text">
+        <string>Cancel</string>
+       </property>
+       <property name="visible">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="progressLabel">
+     <property name="text">
+      <string></string>
+     </property>
+     <property name="visible">
+      <bool>false</bool>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

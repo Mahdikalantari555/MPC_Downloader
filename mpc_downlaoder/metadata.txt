@@ -1,0 +1,7 @@
+[general]
+name=MPCDownloader
+description=Download data from Microsoft Planetary Computer
+version=1.0
+author=Mahdi kalantari
+email=Mahdikalantari555@gmail.com
+qgisMinimumVersion=3.28

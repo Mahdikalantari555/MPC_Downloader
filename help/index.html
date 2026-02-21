@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPCDownloader QGIS Plugin - User Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        h1 {
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        .feature-box {
+            background: #ecf0f1;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .warning {
+            background: #f39c12;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        .info {
+            background: #3498db;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        .toc {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
+        .toc li {
+            margin: 5px 0;
+        }
+        .toc a {
+            color: #2c3e50;
+            text-decoration: none;
+        }
+        .toc a:hover {
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MPCDownloader QGIS Plugin - User Guide</h1>
+
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#features">Key Features</a></li>
+                <li><a href="#getting-started">Getting Started</a></li>
+                <li><a href="#searching-stac">Searching STAC Collections</a></li>
+                <li><a href="#downloading">Downloading Data</a></li>
+                <li><a href="#progress-tracking">Progress Tracking</a></li>
+                <li><a href="#error-handling">Error Handling</a></li>
+                <li><a href="#loading-qgis">Loading into QGIS</a></li>
+                <li><a href="#advanced-features">Advanced Features</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+            </ul>
+        </div>
+
+        <section id="overview">
+            <h2>Overview</h2>
+            <p>The MPCDownloader plugin provides a user-friendly interface for accessing Microsoft Planetary Computer (MPC) data directly within QGIS. It leverages the <code>mpcdl</code> Python package to search STAC (SpatioTemporal Asset Catalog) collections, download remote sensing data, and automatically load it as QGIS layers.</p>
+
+            <p>This plugin is particularly useful for researchers, analysts, and GIS professionals working with satellite imagery and other geospatial data hosted on the Microsoft Planetary Computer platform.</p>
+        </section>
+
+        <section id="features">
+            <h2>Key Features</h2>
+
+            <div class="feature-box">
+                <h3>🔍 STAC Collection Search</h3>
+                <p>Search Microsoft Planetary Computer STAC collections with spatial, temporal, and attribute filters. Supports collections like Sentinel-2, Landsat, and other remote sensing datasets.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>⚡ Multi-threaded Downloads</h3>
+                <p>Download multiple assets simultaneously using configurable parallel processing. Significantly faster than sequential downloads, especially for large datasets.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>📊 Progress Tracking</h3>
+                <p>Real-time progress bars and status updates during search and download operations. Monitor download progress with detailed statistics.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>🛡️ Error Handling</h3>
+                <p>Robust error handling with detailed logging, automatic retry mechanisms, and user-friendly error messages. Continues processing even if individual downloads fail.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>🗺️ QGIS Integration</h3>
+                <p>Seamlessly load downloaded raster and vector data as QGIS layers. Automatic layer styling and coordinate reference system handling.</p>
+            </div>
+        </section>
+
+        <section id="getting-started">
+            <h2>Getting Started</h2>
+
+            <h3>Prerequisites</h3>
+            <ul>
+                <li>QGIS version 3.28 or later</li>
+                <li>Python packages: <code>mpcdl</code>, <code>pystac-client</code>, <code>planetary-computer</code>, etc.</li>
+                <li>Internet connection for accessing Microsoft Planetary Computer</li>
+            </ul>
+
+            <h3>Installation</h3>
+            <ol>
+                <li>Install required Python packages:
+                    <div class="code-block">
+pip install mpcdl pystac-client planetary-computer stackstac rioxarray geopandas rasterio tqdm requests
+                    </div>
+                </li>
+                <li>Copy the plugin folder to your QGIS plugins directory</li>
+                <li>Restart QGIS and enable the plugin</li>
+                <li>Find the "MPC Downloader" button in the QGIS toolbar</li>
+            </ol>
+        </section>
+
+        <section id="searching-stac">
+            <h2>Searching STAC Collections</h2>
+
+            <p>The plugin allows you to search STAC collections on Microsoft Planetary Computer using various criteria.</p>
+
+            <h3>Available Collections</h3>
+            <ul>
+                <li><code>sentinel-2-l2a</code> - Sentinel-2 Level 2A data</li>
+                <li><code>landsat-c2-l2</code> - Landsat Collection 2 Level 2 data</li>
+                <li><code>sentinel-1-grd</code> - Sentinel-1 Ground Range Detected data</li>
+                <li>And many more...</li>
+            </ul>
+
+            <h3>Search Parameters</h3>
+            <ul>
+                <li><strong>Collection</strong>: STAC collection identifier</li>
+                <li><strong>Bounding Box</strong>: Spatial extent as [min_lon, min_lat, max_lon, max_lat]</li>
+                <li><strong>Date Range</strong>: Temporal filter in ISO 8601 format (e.g., "2023-01-01/2023-12-31")</li>
+                <li><strong>Limit</strong>: Maximum number of items to return</li>
+                <li><strong>Additional Filters</strong>: Cloud cover, MGRS tile, WRS path/row, etc.</li>
+            </ul>
+
+            <h3>Example Search</h3>
+            <div class="code-block">
+Collection: sentinel-2-l2a
+Bounding Box: -122.5, 37.5, -122.0, 38.0
+Date Range: 2023-06-01/2023-08-31
+Limit: 10
+            </div>
+
+            <p>This search will find Sentinel-2 scenes covering the San Francisco Bay Area during summer 2023.</p>
+        </section>
+
+        <section id="downloading">
+            <h2>Downloading Data</h2>
+
+            <p>Once you've found relevant STAC items, you can download their assets.</p>
+
+            <h3>Asset Types</h3>
+            <p>STAC items contain multiple assets (files). Common asset types include:</p>
+            <ul>
+                <li><strong>B01-B12</strong>: Spectral bands (Sentinel-2)</li>
+                <li><strong>TCI</strong>: True Color Image</li>
+                <li><strong>SCL</strong>: Scene Classification Layer</li>
+                <li><strong>metadata</strong>: Metadata files</li>
+            </ul>
+
+            <h3>Download Options</h3>
+            <ul>
+                <li><strong>Output Directory</strong>: Where to save downloaded files</li>
+                <li><strong>Asset Selection</strong>: Choose which assets to download</li>
+                <li><strong>Multi-threading</strong>: Number of parallel download threads (default: 4)</li>
+                <li><strong>Overwrite</strong>: Whether to overwrite existing files</li>
+                <li><strong>Clipping</strong>: Download and clip to bounding box</li>
+            </ul>
+
+            <h3>Multi-threaded Downloads</h3>
+            <p>The plugin uses Python's <code>ThreadPoolExecutor</code> for parallel downloads. Benefits:</p>
+            <ul>
+                <li>Faster download speeds for multiple files</li>
+                <li>Efficient use of bandwidth</li>
+                <li>Configurable thread count based on system capabilities</li>
+            </ul>
+
+            <div class="info">
+                <strong>Tip:</strong> Start with 4 threads and adjust based on your internet connection and system performance.
+            </div>
+        </section>
+
+        <section id="progress-tracking">
+            <h2>Progress Tracking</h2>
+
+            <p>The plugin provides comprehensive progress tracking throughout the workflow.</p>
+
+            <h3>Search Progress</h3>
+            <ul>
+                <li>Connection status to MPC STAC API</li>
+                <li>Number of items found</li>
+                <li>Search time</li>
+            </ul>
+
+            <h3>Download Progress</h3>
+            <ul>
+                <li>Individual file progress bars (using <code>tqdm</code>)</li>
+                <li>Overall batch progress</li>
+                <li>Download speed and ETA</li>
+                <li>Bytes downloaded vs total size</li>
+            </ul>
+
+            <h3>Processing Progress</h3>
+            <ul>
+                <li>Clipping and reprojection status</li>
+                <li>Band stacking progress</li>
+                <li>QGIS layer loading status</li>
+            </ul>
+
+            <p>Progress information is displayed in the plugin dialog and logged to the QGIS message panel.</p>
+        </section>
+
+        <section id="error-handling">
+            <h2>Error Handling</h2>
+
+            <p>The plugin includes robust error handling to ensure reliable operation.</p>
+
+            <h3>Types of Errors Handled</h3>
+            <ul>
+                <li><strong>Network Errors</strong>: Connection timeouts, DNS failures</li>
+                <li><strong>Authentication Errors</strong>: MPC access issues</li>
+                <li><strong>File System Errors</strong>: Disk space, permissions</li>
+                <li><strong>Data Errors</strong>: Corrupted downloads, invalid formats</li>
+                <li><strong>API Errors</strong>: STAC API unavailability</li>
+            </ul>
+
+            <h3>Error Recovery</h3>
+            <ul>
+                <li>Automatic retry for transient failures</li>
+                <li>Partial download resumption</li>
+                <li>Graceful degradation (continue with successful downloads)</li>
+                <li>Detailed error logging</li>
+            </ul>
+
+            <h3>Error Messages</h3>
+            <p>Error messages are displayed in:</p>
+            <ul>
+                <li>Plugin dialog message boxes</li>
+                <li>QGIS message log panel</li>
+                <li>Python console (for debugging)</li>
+            </ul>
+
+            <div class="warning">
+                <strong>Important:</strong> Check the QGIS log messages panel (View > Panels > Log Messages) for detailed error information and troubleshooting hints.
+            </div>
+        </section>
+
+        <section id="loading-qgis">
+            <h2>Loading into QGIS</h2>
+
+            <p>Downloaded data is automatically loaded as QGIS layers.</p>
+
+            <h3>Supported Data Types</h3>
+            <ul>
+                <li><strong>Raster Data</strong>: GeoTIFF files loaded as raster layers</li>
+                <li><strong>Vector Data</strong>: GeoJSON, Shapefiles loaded as vector layers</li>
+                <li><strong>Multi-band Rasters</strong>: Stacked bands as single multi-band layers</li>
+            </ul>
+
+            <h3>Layer Properties</h3>
+            <ul>
+                <li>Automatic CRS detection and assignment</li>
+                <li>Descriptive layer names based on asset keys and item IDs</li>
+                <li>Proper band interpretation (RGB, multispectral)</li>
+                <li>Metadata preservation in layer properties</li>
+            </ul>
+
+            <h3>Loading Process</h3>
+            <ol>
+                <li>Validate downloaded files</li>
+                <li>Create appropriate QGIS layer objects</li>
+                <li>Set layer properties (CRS, styling)</li>
+                <li>Add layers to current QGIS project</li>
+                <li>Zoom to layer extent if requested</li>
+            </ol>
+
+            <p>Layers are added to the current QGIS project and appear in the Layers panel.</p>
+        </section>
+
+        <section id="advanced-features">
+            <h2>Advanced Features</h2>
+
+            <h3>Clipping and Preprocessing</h3>
+            <p>Download data clipped to your area of interest:</p>
+            <ul>
+                <li>Spatial clipping to bounding box</li>
+                <li>Reprojection to UTM or custom CRS</li>
+                <li>Resolution resampling</li>
+                <li>Band stacking for multi-band outputs</li>
+            </ul>
+
+            <h3>Batch Processing</h3>
+            <ul>
+                <li>Download multiple items simultaneously</li>
+                <li>Process large areas by splitting into tiles</li>
+                <li>Automated workflow for time series data</li>
+            </ul>
+
+            <h3>Configuration Options</h3>
+            <ul>
+                <li>Custom thread counts for downloads</li>
+                <li>Output format preferences</li>
+                <li>Default directories and naming conventions</li>
+                <li>Proxy settings for network access</li>
+            </ul>
+
+            <h3>Integration with QGIS Tools</h3>
+            <ul>
+                <li>Use downloaded data with QGIS processing tools</li>
+                <li>Combine with other QGIS plugins</li>
+                <li>Export processed data to various formats</li>
+            </ul>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>Troubleshooting</h2>
+
+            <h3>Common Issues</h3>
+
+            <h4>Plugin Won't Load</h4>
+            <ul>
+                <li><strong>Cause:</strong> Missing Python dependencies</li>
+                <li><strong>Solution:</strong> Install required packages via pip</li>
+                <li><strong>Check:</strong> QGIS Python console can import <code>mpcdl</code></li>
+            </ul>
+
+            <h4>No Search Results</h4>
+            <ul>
+                <li><strong>Cause:</strong> Invalid search parameters</li>
+                <li><strong>Solution:</strong> Verify collection name, bbox coordinates, date format</li>
+                <li><strong>Tip:</strong> Start with a broad search and narrow down</li>
+            </ul>
+
+            <h4>Download Failures</h4>
+            <ul>
+                <li><strong>Cause:</strong> Network issues or MPC access problems</li>
+                <li><strong>Solution:</strong> Check internet connection, try different thread count</li>
+                <li><strong>Recovery:</strong> Plugin will continue with successful downloads</li>
+            </ul>
+
+            <h4>Layers Won't Load</h4>
+            <ul>
+                <li><strong>Cause:</strong> Corrupted files or unsupported format</li>
+                <li><strong>Solution:</strong> Manually add layers via QGIS "Add Layer" menu</li>
+                <li><strong>Check:</strong> File integrity and QGIS compatibility</li>
+            </ul>
+
+            <h3>Getting Help</h3>
+            <ul>
+                <li>Check QGIS log messages for detailed errors</li>
+                <li>Use QGIS Python console to test <code>mpcdl</code> functions</li>
+                <li>Refer to the main README.md for installation help</li>
+                <li>Contact: mahdi.kalantari555@gmail.com</li>
+            </ul>
+        </section>
+
+        <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ecf0f1; text-align: center; color: #7f8c8d;">
+            <p>MPCDownloader QGIS Plugin - Version 1.0</p>
+            <p>© 2025 Mahdi Kalantari. Licensed under GPL v2.0</p>
+        </footer>
+    </div>
+</body>
+</html>
